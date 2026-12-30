@@ -1,0 +1,11 @@
+package science.digest
+
+@target(hosted)
+fn main() i32 {
+    var which i32 = 0
+    while which < 21 {
+        print(f"${which} ${Digest(which, 200000)}")
+        which += 1
+    }
+    0
+}

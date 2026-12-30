@@ -1,0 +1,19 @@
+package science.pendulum
+
+@target(hosted)
+fn run(name String, system bool) void {
+    for turn in 1..9 {
+        const steps = turn * 4000
+        const angle = Advance(2.0, 2.0, 0.0, 0.0, steps, system, 0)
+        print(f"${name} ${steps} ${angle}")
+    }
+}
+
+// Prints the angle of the first rod every 4,000 steps, with the sine and cosine
+// of science.math and then with those of the C library.
+@target(hosted)
+fn main() i32 {
+    run("package", false)
+    run("system", true)
+    0
+}

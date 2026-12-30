@@ -1,0 +1,171 @@
+package science.pendulum
+
+import science.math
+
+@target(hosted)
+extern c fn systemSine(value f64) f64 as sin
+
+@target(hosted)
+extern c fn systemCosine(value f64) f64 as cos
+
+@target(freestanding)
+extern c fn systemSine(value f64) f64 as system_sin
+
+@target(freestanding)
+extern c fn systemCosine(value f64) f64 as system_cos
+
+// Two rods of length 1 with a mass of 1 at the end of each. Gravity is 1, and
+// so the unit of time is about 0.32 s for rods of one metre.
+struct Motion {
+    /// The angle of the first rod from the lowest place, in radians.
+    First f64
+    /// The angle of the second rod.
+    Second f64
+    /// How fast the first angle changes.
+    FirstSpeed f64
+    /// How fast the second angle changes.
+    SecondSpeed f64
+}
+
+const stepSize f64 = 0.03125
+
+// Whose sine and cosine the calculation uses.
+enum Source {
+    /// Those of science.math.
+    Package
+    /// Those of the C library or of the browser.
+    System
+}
+
+fn circle(source Source, value f64) math.SineAndCosine {
+    match source {
+        Package: math.SinCos(value)
+        System: {
+            // SAFETY: sin and cos only read their argument.
+            unsafe {
+                return math.SineAndCosine {
+                    Sine = systemSine(value)
+                    Cosine = systemCosine(value)
+                }
+            }
+        }
+    }
+}
+
+// How a motion changes in one unit of time.
+fn change(now Motion, source Source) Motion {
+    const first = circle(source, now.First)
+    const second = circle(source, now.Second)
+    // The sine and the cosine of the angle between the rods.
+    const s = second.Sine * first.Cosine - second.Cosine * first.Sine
+    const c = second.Cosine * first.Cosine + second.Sine * first.Sine
+    const firstPull = now.FirstSpeed * now.FirstSpeed * s
+    const secondPull = now.SecondSpeed * now.SecondSpeed * s
+    const under = 2.0 - c * c
+    Motion {
+        First = now.FirstSpeed
+        Second = now.SecondSpeed
+        FirstSpeed = (firstPull * c + second.Sine * c + secondPull -
+            2.0 * first.Sine) / under
+        SecondSpeed = (2.0 * (first.Sine * c - firstPull - second.Sine) -
+            secondPull * c) / under
+    }
+}
+
+fn moved(now Motion, by Motion, time f64) Motion {
+    Motion {
+        First = now.First + by.First * time
+        Second = now.Second + by.Second * time
+        FirstSpeed = now.FirstSpeed + by.FirstSpeed * time
+        SecondSpeed = now.SecondSpeed + by.SecondSpeed * time
+    }
+}
+
+// One step with the method of Runge and Kutta of order four.
+fn step(now Motion, source Source) Motion {
+    const a = change(now, source)
+    const b = change(moved(now, a, stepSize / 2.0), source)
+    const c = change(moved(now, b, stepSize / 2.0), source)
+    const d = change(moved(now, c, stepSize), source)
+    const third = moved(moved(now, a, stepSize / 6.0), b, stepSize / 3.0)
+    moved(moved(third, c, stepSize / 3.0), d, stepSize / 6.0)
+}
+
+// Moves a pendulum on and returns one of its four numbers: 0 and 1 are the
+// angles, 2 and 3 the speeds.
+extern c fn Advance(
+    first f64,
+    second f64,
+    firstSpeed f64,
+    secondSpeed f64,
+    steps i32,
+    system bool,
+    which i32
+) f64 as pendulum_advance {
+    const source Source = Source.System if system else Source.Package
+    var now = Motion {
+        First = first
+        Second = second
+        FirstSpeed = firstSpeed
+        SecondSpeed = secondSpeed
+    }
+    for turn in 0..steps { now = step(now, source) }
+    match which {
+        0: now.First
+        1: now.Second
+        2: now.FirstSpeed
+        _: now.SecondSpeed
+    }
+}
+
+// Lets a pendulum go from rest and returns the step in which one of the rods
+// turns over, or 0.
+extern c fn Flip(first f64, second f64, steps i32) i32 as pendulum_flip {
+    const half = 3.141592653589793
+    var now = Motion {
+        First = first
+        Second = second
+        FirstSpeed = 0.0
+        SecondSpeed = 0.0
+    }
+    // Below this energy no rod can turn over.
+    if 2.0 * math.Cos(first) + math.Cos(second) > 1.0 return 0
+    for turn in 1..(steps + 1) {
+        now = step(now, .Package)
+        if now.First > half || now.First < -half || now.Second > half ||
+            now.Second < -half return turn
+    }
+    0
+}
+
+// The next number of a row of numbers that depends on all the values before.
+extern c fn Fold(sum f64, value f64) f64 as pendulum_fold {
+    const b = math.Bits(value)
+    const high = (math.Bits(sum) & 0xFFFFFFFFFFFF) * 31 + (b >> 32)
+    const low = (high % 281474976710597) * 8191 + (b & 0xFFFFFFFF)
+    // 48 bits, kept in a number from 1 to 2.
+    math.FromBits(0x3FF0000000000000 | (low % 281474976710597))
+}
+
+// The step in which the pendulum of one point of the map turns over. Both
+// angles go from minus half a turn to half a turn.
+extern c fn Point(
+    column i32,
+    row i32,
+    size i32,
+    steps i32
+) i32 as pendulum_point {
+    const wide = f64.From(size)
+    const first = ((f64.From(column) + 0.5) / wide - 0.5) * 6.283185307179586
+    const second = (0.5 - (f64.From(row) + 0.5) / wide) * 6.283185307179586
+    Flip(first, second, steps)
+}
+
+// Folds a row of the map into one number.
+extern c fn RowNumber(row i32, size i32, steps i32) f64 as pendulum_row {
+    var sum = 1.0
+    for column in 0..size {
+        sum = Fold(sum, f64.From(Point(column, row, size, steps)))
+    }
+    sum
+}

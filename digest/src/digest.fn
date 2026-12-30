@@ -1,0 +1,88 @@
+package science.digest
+
+import science.math
+
+fn one(which i32, x f64, y f64) f64 {
+    match which {
+        0: math.Sin(x)
+        1: math.Cos(x)
+        2: math.Tan(x)
+        3: math.Asin(x)
+        4: math.Acos(x)
+        5: math.Atan(x)
+        6: math.Atan2(x, y)
+        7: math.Exp(x)
+        8: math.ExpM1(x)
+        9: math.Log(x)
+        10: math.Log1P(x)
+        11: math.Log2(x)
+        12: math.Log10(x)
+        13: math.Pow(x, y)
+        14: math.Sinh(x)
+        15: math.Cosh(x)
+        16: math.Tanh(x)
+        17: math.Cbrt(x)
+        18: math.Hypot(x, y)
+        19: math.Sqrt(x)
+        _: math.SoftSqrt(x)
+    }
+}
+
+// The same row of numbers on every system: 31 bits at a time.
+struct Row {
+    /// The number that comes before the next one.
+    Now u64
+}
+
+methods Row {
+    fn next(&self) u64 {
+        self.Now = self.Now * 48271 % 2147483647
+        self.Now
+    }
+
+    // A number from -1 to 1.
+    fn part(&self) f64 {
+        const high = self.next()
+        const held = math.FromBits(0x3FF0000000000000 | (high << 21) |
+            (self.next() >> 10))
+        (held - 1.5) * 2.0
+    }
+
+    // Any number at all, with NaN and the infinities.
+    fn any(&self) f64 {
+        const high = self.next()
+        const middle = self.next()
+        math.FromBits((high << 33) | (middle << 2) | (self.next() & 3))
+    }
+
+    fn argument(&self, turn u64) f64 {
+        match turn % 4 {
+            0: self.part()
+            1: self.part() * 8.0
+            2: self.part() * 720.0
+            _: self.any()
+        }
+    }
+}
+
+// Calls one function count times and folds every bit of every result into one
+// number.
+fn Digest(which i32, count u64) u64 {
+    var row = Row { Now = 12345 }
+    var result u64 = 7
+    var turn u64 = 0
+    while turn < count {
+        const x = row.argument(turn)
+        const y = row.argument(turn >> 2)
+        const b = math.Bits(one(which, x, y))
+        result = (result * 1000003 + (b >> 32)) % 2305843009213
+        result = (result * 1000003 + (b & 0xFFFFFFFF)) % 2305843009213
+        turn += 1
+    }
+    result
+}
+
+@target(freestanding)
+extern c fn DigestForC(which i32, count u64) u64 as science_digest {
+    Digest(which, count)
+}

@@ -1,0 +1,10 @@
+format foundation.package/v1
+name science.pendulum
+version 0.1.0
+language 2
+fcs strict
+source src
+native_library c
+native_name science_pendulum
+native_link m target linux
+dependency science.math 0.1.0 path ..

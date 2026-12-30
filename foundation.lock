@@ -1,0 +1,4 @@
+format foundation.lock/v1
+root science.math 0.1.0
+target linux
+native c science_math - sha256:94f2906ebb04d142b625ce3a09d352a87d59926b33e643bcf56f9253e81125ae

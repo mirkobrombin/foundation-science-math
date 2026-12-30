@@ -1,0 +1,427 @@
+package science.math
+
+fn same(got f64, wanted u64) bool {
+    Bits(got) == wanted
+}
+
+test "Sin gives the closest number" {
+    expect(same(Sin(FromBits(0xBFE3AA507640B318)), 0xBFE2735E34EDC10B))
+    expect(same(Sin(FromBits(0xC04DFE119101CB7D)), 0x3FD296015385546A))
+    expect(same(Sin(FromBits(0x3F02DC5FD275E4FF)), 0x3F02DC5FD2646C12))
+    expect(same(Sin(FromBits(0xD11C28753E2C5404)), 0x3FEE29F4BBABBC5B))
+    expect(same(Sin(FromBits(0x4227F3851E6BFAB0)), 0x3FEFFFFFFFFF6DB5))
+    expect(same(Sin(FromBits(0x2E4331057CD7E11A)), 0x2E4331057CD7E11A))
+    expect(same(Sin(FromBits(0x00064E78E6E96D45)), 0x00064E78E6E96D45))
+    expect(same(Sin(FromBits(0xBFE9CF16B7BF9BB4)), 0xBFE719B8B62643B1))
+    expect(same(Sin(FromBits(0xC03660AC58767334)), 0x3FD81FA5539FD1BC))
+    expect(same(Sin(FromBits(0xBEAAEAFB906CD8B6)), 0xBEAAEAFB906CD589))
+    expect(same(Sin(FromBits(0xF76A91AFA45BA604)), 0xBFCFDD23CFFDF3A1))
+    expect(same(Sin(FromBits(0x421366B73DCF15BD)), 0x3FEFFFFFFFFFFFF7))
+    expect(same(Sin(FromBits(0x82C50FE328CE2491)), 0x82C50FE328CE2491))
+    expect(same(Sin(FromBits(0x0000000601F35EFE)), 0x0000000601F35EFE))
+}
+
+test "Cos gives the closest number" {
+    expect(same(Cos(FromBits(0xBFFE55A361C274FD)), 0xBFD471490D3924B1))
+    expect(same(Cos(FromBits(0x40587A7EDFD50428)), 0xBFEBB2498490ADF7))
+    expect(same(Cos(FromBits(0x3FE88C88AC2960C5)), 0x3FE7095318BF1270))
+    expect(same(Cos(FromBits(0x7F89B02A56ECE712)), 0xBFEEE70BD27735C3))
+    expect(same(Cos(FromBits(0x40C02B0C5EC59BC3)), 0xBFF0000000000000))
+    expect(same(Cos(FromBits(0x1C5BF5CB45956BF0)), 0x3FF0000000000000))
+    expect(same(Cos(FromBits(0x00000000A90965F5)), 0x3FF0000000000000))
+    expect(same(Cos(FromBits(0xC007B3D198E5B754)), 0xBFEF7D6A5AF04AD1))
+    expect(same(Cos(FromBits(0xC057D5B5F5AE19B7)), 0x3FDD844500448380))
+    expect(same(Cos(FromBits(0x3FB79462A35E2384)), 0x3FEFDD464DE6605A))
+    expect(same(Cos(FromBits(0x697EFCA6C2D9D0AE)), 0xBFEFCE65CE43DFD1))
+    expect(same(Cos(FromBits(0x42732506E8DBFC19)), 0x3FEFFFFFFECA67D2))
+    expect(same(Cos(FromBits(0xA1854671144589B0)), 0x3FF0000000000000))
+    expect(same(Cos(FromBits(0x0000000000001CCC)), 0x3FF0000000000000))
+}
+
+test "Tan gives the closest number" {
+    expect(same(Tan(FromBits(0x3FFD69310C770C54)), 0xC00D33F350B01E15))
+    expect(same(Tan(FromBits(0xC0563AE195BF4E5E)), 0xBFF6A1F13A6A4689))
+    expect(same(Tan(FromBits(0xBF136209DAE2CD54)), 0xBF136209DB7A838A))
+    expect(same(Tan(FromBits(0xC91D33BF83871021)), 0xBFEB8C5501997359))
+    expect(same(Tan(FromBits(0x46CD82A879E48824)), 0xBFF5BE110A345A94))
+    expect(same(Tan(FromBits(0x37521846D97A23C2)), 0x37521846D97A23C2))
+    expect(same(Tan(FromBits(0x00000034F0F40471)), 0x00000034F0F40471))
+    expect(same(Tan(FromBits(0xC0033B7F5F61EBFF)), 0x3FED132CC7FB1A27))
+    expect(same(Tan(FromBits(0xC05310736E5A23E1)), 0xBFF28A68F0D00001))
+    expect(same(Tan(FromBits(0xBEC4BC4F0A59283B)), 0xBEC4BC4F0A5956AA))
+    expect(same(Tan(FromBits(0xCE425403CFD92814)), 0xBFE5D391BDD5113D))
+    expect(same(Tan(FromBits(0x40D9E58BBFEBDF97)), 0xBD65BEF618A3A4E6))
+    expect(same(Tan(FromBits(0xB4B1E01B05B73A3A)), 0xB4B1E01B05B73A3A))
+    expect(same(Tan(FromBits(0x0000000000000ADA)), 0x0000000000000ADA))
+}
+
+test "Asin gives the closest number" {
+    expect(same(Asin(FromBits(0xBFEB5DF8ABFD79A4)), 0xBFF06A6735F09B6E))
+    expect(same(Asin(FromBits(0xBFEFFFFFFF533BBA)), 0xBFF921C6C0BBEC6A))
+    expect(same(Asin(FromBits(0xBF05635823A50D4D)), 0xBF05635823BE87F0))
+    expect(same(Asin(FromBits(0x3FE0000000350017)), 0x3FE0C152386AA67A))
+    expect(same(Asin(FromBits(0x8272E64CA7C256C8)), 0x8272E64CA7C256C8))
+    expect(same(Asin(FromBits(0x00003304DB6D9F3E)), 0x00003304DB6D9F3E))
+    expect(same(Asin(FromBits(0x3FE15524338D4220)), 0x3FE251064DFFFC75))
+    expect(same(Asin(FromBits(0x3EBDFCD8C1603208)), 0x3EBDFCD8C1604396))
+    expect(same(Asin(FromBits(0x3FE01872A2073CB2)), 0x3FE0DD9448BABDB9))
+    expect(same(Asin(FromBits(0x1C16230A1E97BEB1)), 0x1C16230A1E97BEB1))
+    expect(same(Asin(FromBits(0x000000000D79B9EA)), 0x000000000D79B9EA))
+    expect(same(Asin(FromBits(0x3FEDAF021742E1D8)), 0x3FF301EED76D221D))
+    expect(same(Asin(FromBits(0x3FEFFFFF7CD1B5BC)), 0x3FF91F1E4F6F8661))
+    expect(same(Asin(FromBits(0xBFEFFFFFFFE2F82C)), 0xBFF921E5C6F3764C))
+}
+
+test "Acos gives the closest number" {
+    expect(same(Acos(FromBits(0x3FB1055FC8255CC0)), 0x3FF81171DF99ADB6))
+    expect(same(Acos(FromBits(0x3FEFFFFFFFFE23ED)), 0x3ED5D1B22E342B89))
+    expect(same(Acos(FromBits(0xBFD484436AC206E0)), 0x3FFE5AA5619658F8))
+    expect(same(Acos(FromBits(0x3FE000000006391D)), 0x3FF0C1523829DB9D))
+    expect(same(Acos(FromBits(0xAAC586AFE4023518)), 0x3FF921FB54442D18))
+    expect(same(Acos(FromBits(0x00001EDE4B9F6B13)), 0x3FF921FB54442D18))
+    expect(same(Acos(FromBits(0x3FE66DDE798BD4C8)), 0x3FE96971210F6B5F))
+    expect(same(Acos(FromBits(0xBFEFFFFFFFFE6BC8)), 0x400921F8D0E6713D))
+    expect(same(Acos(FromBits(0xBE5BE364E3815B72)), 0x3FF921FB5B3D0651))
+    expect(same(Acos(FromBits(0x3FDFFFFFFF91DAF5)), 0x3FF0C152384D3F2F))
+    expect(same(Acos(FromBits(0x20200ED20639839A)), 0x3FF921FB54442D18))
+    expect(same(Acos(FromBits(0x0000000000000001)), 0x3FF921FB54442D18))
+    expect(same(Acos(FromBits(0xBFD8406560CD330C)), 0x3FFF59DA2B6CCC7B))
+    expect(same(Acos(FromBits(0xBF1438F60F7F457A)), 0x3FF9224C381C6C6E))
+}
+
+test "Atan gives the closest number" {
+    expect(same(Atan(FromBits(0x3FD72EED497D4F38)), 0x3FD63E0986B12FA9))
+    expect(same(Atan(FromBits(0xC31A0400253D56EC)), 0xBFF921FB54442D16))
+    expect(same(Atan(FromBits(0x3FF0000000000000)), 0x3FE921FB54442D18))
+    expect(same(Atan(FromBits(0x09BCE6EB3C9D70C8)), 0x09BCE6EB3C9D70C8))
+    expect(same(Atan(FromBits(0x4006227672599150)), 0x3FF3956C1020E179))
+    expect(same(Atan(FromBits(0xC106AB1A1C9974F6)), 0xBFF921F5AEBA4AB8))
+    expect(same(Atan(FromBits(0x3FEFFFFFFFFFFFE7)), 0x3FE921FB54442D0C))
+    expect(same(Atan(FromBits(0x961660097B94185C)), 0x961660097B94185C))
+    expect(same(Atan(FromBits(0xBFCE16A6806919A0)), 0xBFCD8D4D97CFCE88))
+    expect(same(Atan(FromBits(0xBF120E3525C1788A)), 0xBF120E352546D7F2))
+    expect(same(Atan(FromBits(0x3FEFE439F68C995F)), 0x3FE91412470DC434))
+    expect(same(Atan(FromBits(0x7A36B0CBBB1FAF1E)), 0x3FF921FB54442D18))
+    expect(same(Atan(FromBits(0xBFEAE92F59FEF840)), 0xBFE6600DC5885B14))
+    expect(same(Atan(FromBits(0xC1C35260728C1269)), 0xBFF921FB53DA2E8A))
+}
+
+test "Atan2 gives the closest number" {
+    expect(same(Atan2(FromBits(0xBFF2F04A4BA740B0),
+                FromBits(0x3FCAA3E3C256C64C)), 0xBFF6590F5D4A2B88))
+    expect(same(Atan2(FromBits(0x405FF477D2EB745A),
+                FromBits(0xC281D67F24A8D484)), 0x400921FB5442627E))
+    expect(same(Atan2(FromBits(0x53E12780ACABE78B),
+                FromBits(0xC4491D27B55C7B7A)), 0x3FF921FB54442D18))
+    expect(same(Atan2(FromBits(0x0000012A0312D463),
+                FromBits(0x00000000000D3EFC)), 0x3FF921FA9E351663))
+    expect(same(Atan2(FromBits(0x00942F41D054FBE2),
+                FromBits(0xBDD65B3046128128)), 0x400921FB54442D18))
+    expect(same(Atan2(FromBits(0xC0082E6ECE75BCC6),
+                FromBits(0x3FF28948D7ACF88E)), 0xBFF346D1F9669572))
+    expect(same(Atan2(FromBits(0x3F8B20EBBD8CD0DA),
+                FromBits(0xBD1CE2BB38608024)), 0x3FF921FB54444F2B))
+    expect(same(Atan2(FromBits(0xA352BFD80E8BACA1),
+                FromBits(0x75A1215D111E9120)), 0x8000000000000000))
+    expect(same(Atan2(FromBits(0x0000B1CE8F1AA6AD),
+                FromBits(0x000014E25A8AEDF9)), 0x3FF743153476EEC6))
+    expect(same(Atan2(FromBits(0x023F5BFEDBA16237),
+                FromBits(0x3E5BE510935B1254)), 0x03D1FCBAB028EED1))
+    expect(same(Atan2(FromBits(0x3FDD337F7E461EBD),
+                FromBits(0xC00087835B84B3B8)), 0x400764DE86958897))
+    expect(same(Atan2(FromBits(0x4322AA3EDCB53382),
+                FromBits(0x4249D6F979376E81)), 0x3FF921A2BA5ADF7F))
+    expect(same(Atan2(FromBits(0x86D57104318BDD91),
+                FromBits(0x37ECF36AE3400823)), 0x8ED7B320E2781489))
+    expect(same(Atan2(FromBits(0x000000000002DF8A),
+                FromBits(0x000025851C736625)), 0x3E339A9BA8B441FF))
+}
+
+test "Exp gives the closest number" {
+    expect(same(Exp(FromBits(0xBF7C339D6DAB6A00)), 0x3FEFC7CA5D4A7924))
+    expect(same(Exp(FromBits(0x4084A96095F0A658)), 0x7B8D3D0EEA6F701D))
+    expect(same(Exp(FromBits(0x3C4BB0EA09DC0E40)), 0x3FF0000000000000))
+    expect(same(Exp(FromBits(0xC086DA6D48E13E8A)), 0x000000000007BD59))
+    expect(same(Exp(FromBits(0x3FC116686E3402C0)), 0x3FF248FA8F9FB471))
+    expect(same(Exp(FromBits(0x407414CC94C85DD4)), 0x5CE73A8F4E8F4406))
+    expect(same(Exp(FromBits(0x3CD9A3A80FBF96A6)), 0x3FF0000000000006))
+    expect(same(Exp(FromBits(0xC0863EDD6C3C4742)), 0x00008084944CE60F))
+    expect(same(Exp(FromBits(0xBFD03DBC6BF3B3FC)), 0x3FE8D3F0F3BC1780))
+    expect(same(Exp(FromBits(0xC07211A31E6919BC)), 0x25DE2352DBFAE467))
+    expect(same(Exp(FromBits(0x3F50BAC7B12B2F23)), 0x3FF0042F3DE91B94))
+    expect(same(Exp(FromBits(0xC086F23378480147)), 0x0000000000006578))
+    expect(same(Exp(FromBits(0x3FE861953A48FFD4)), 0x40012392144494ED))
+    expect(same(Exp(FromBits(0x407B0D89206DD598)), 0x66F614C90E71D572))
+}
+
+test "ExpM1 gives the closest number" {
+    expect(same(ExpM1(FromBits(0xBFDA2574FB5BBDB0)), 0xBFD576D3882CE83C))
+    expect(same(ExpM1(FromBits(0x3F91FA491CFC218A)), 0x3F9222EC3488D137))
+    expect(same(ExpM1(FromBits(0xC033635B204ECA28)), 0xBFEFFFFFFDF5A697))
+    expect(same(ExpM1(FromBits(0x3F861C7F4819460B)), 0x3F863B2A1357621A))
+    expect(same(ExpM1(FromBits(0x3FE62E6162AD205E)), 0x3FF0001E63C15486))
+    expect(same(ExpM1(FromBits(0xBC7A9FB4D8A766A1)), 0xBC7A9FB4D8A766A1))
+    expect(same(ExpM1(FromBits(0x4081C27E326A3B31)), 0x732DDD49EA11E8A0))
+    expect(same(ExpM1(FromBits(0x3F861E563626A53B)), 0x3F863D061E44E9F1))
+    expect(same(ExpM1(FromBits(0x3FD8C8E9AACA4600)), 0x3FDE44B49489EE48))
+    expect(same(ExpM1(FromBits(0xBE704BF21B8703D0)), 0xBE704BF2133A5D79))
+    expect(same(ExpM1(FromBits(0x4070C63EFAC98BE5)), 0x582272EC4D51BA8B))
+    expect(same(ExpM1(FromBits(0x3F8818D022A763F8)), 0x3F883D3F45277078))
+    expect(same(ExpM1(FromBits(0xBFE4DAA69BCE9A76)), 0xBFDEA54054C9426B))
+    expect(same(ExpM1(FromBits(0x3C96801F47FBB85A)), 0x3C96801F47FBB85A))
+}
+
+test "Log gives the closest number" {
+    expect(same(Log(FromBits(0x3FEB9ACF93E307B0)), 0xBFC2E96E883302D9))
+    expect(same(Log(FromBits(0x3FF00004282B2654)), 0x3ED0A0AA705B890A))
+    expect(same(Log(FromBits(0x4876F493EC023617)), 0x4057A8413668EF37))
+    expect(same(Log(FromBits(0x0000000000000003)), 0xC0873ABB4F301B42))
+    expect(same(Log(FromBits(0x4021000000000000)), 0x40011EDB023BF0FE))
+    expect(same(Log(FromBits(0x3FE6A0902DE00D14)), 0xBFD62E6B3842A271))
+    expect(same(Log(FromBits(0x3FF65E39AB7241A1)), 0x3FD571635A45CBFD))
+    expect(same(Log(FromBits(0x3FE72506D604F203)), 0xBFD4BBF8B91B7BD1))
+    expect(same(Log(FromBits(0x3FEFFFFFFFFFFFF9)), 0xBCCC000000000003))
+    expect(same(Log(FromBits(0x7D1EFDB925FBC5A0)), 0x40853478F1603D74))
+    expect(same(Log(FromBits(0x00000000025E63FC)), 0xC086B7899C5B720E))
+    expect(same(Log(FromBits(0x3FEE000000000000)), 0xBFB08598B59E3A07))
+    expect(same(Log(FromBits(0x3FE6A09055375F45)), 0xBFD62E6AC8FC5D7B))
+    expect(same(Log(FromBits(0x3FF6A0902DE00F32)), 0x3FD62E1AC5B1D76A))
+}
+
+test "Log1P gives the closest number" {
+    expect(same(Log1P(FromBits(0x3FDDE7BCB92A8628)), 0x3FD889AC704C1C3D))
+    expect(same(Log1P(FromBits(0x4237C115F46AB338)), 0x403959356314DBF2))
+    expect(same(Log1P(FromBits(0x5FA22760D0F369F0)), 0x4075F8D4A29B4CCF))
+    expect(same(Log1P(FromBits(0xBFDFFD3DEF785175)), 0xBFE62B810CDE48A2))
+    expect(same(Log1P(FromBits(0xBFE5420FE2C9C882)), 0xBFF1771C4C7397AB))
+    expect(same(Log1P(FromBits(0x42E840D2B558316E)), 0x40407F37649369F3))
+    expect(same(Log1P(FromBits(0x75CAFE5A0768F489)), 0x4082AA94F491D425))
+    expect(same(Log1P(FromBits(0xBFE0000329D75286)), 0xBFE62E4952A97F19))
+    expect(same(Log1P(FromBits(0xBFE089447DFEFB3C)), 0xBFE745809E8BD55B))
+    expect(same(Log1P(FromBits(0x77CF17C704139430)), 0x40835D2898A3D69D))
+    expect(same(Log1P(FromBits(0xBFE00000000000FF)), 0xBFE62E42FEFA3BED))
+    expect(same(Log1P(FromBits(0x3FD4DE8584AF8708)), 0x3FD21007F222A288))
+    expect(same(Log1P(FromBits(0xBFEFFFFFF59ECDB6)), 0xC031C2EC57BE025E))
+    expect(same(Log1P(FromBits(0x6E8323CC91738DCA)), 0x4080249735AB09A6))
+}
+
+test "Log2 gives the closest number" {
+    expect(same(Log2(FromBits(0x3FE579C4B0F4AD8D)), 0xBFE2696D8302CD57))
+    expect(same(Log2(FromBits(0x3FEFFFFFFFFFFE9F)), 0xBD2FD45772810050))
+    expect(same(Log2(FromBits(0x19687E6310855048)), 0xC0834315D58EBEB1))
+    expect(same(Log2(FromBits(0x0000000001C8BEFD)), 0xC09064A8B4A25326))
+    expect(same(Log2(FromBits(0x3FD0000000000000)), 0xC000000000000000))
+    expect(same(Log2(FromBits(0x3FE6A0902DE00D15)), 0xBFE0001D03EB60E4))
+    expect(same(Log2(FromBits(0x3FF6A0902DDFA47F)), 0x3FDFFFC5F8279372))
+    expect(same(Log2(FromBits(0x3FEBC208DB3ADA03)), 0xBFCA430B1DFD84EC))
+    expect(same(Log2(FromBits(0x3FF0000000000002)), 0x3CC71547652B82FD))
+    expect(same(Log2(FromBits(0x1B2076FBFE5A151E)), 0xC08267AB64D86445))
+    expect(same(Log2(FromBits(0x0000000000002BF9)), 0xC090922A75DBE4DA))
+    expect(same(Log2(FromBits(0x406060FC00000000)), 0x401C22926FEE6998))
+    expect(same(Log2(FromBits(0x3FE6A339D42046A8)), 0xBFDFF55D221A31D9))
+    expect(same(Log2(FromBits(0x3FF69E1B9B112EB2)), 0x3FDFF5C0787C29AC))
+}
+
+test "Log10 gives the closest number" {
+    expect(same(Log10(FromBits(0x3FE3E2E50E26B868)), 0xBFCA71BB64D48E1F))
+    expect(same(Log10(FromBits(0x3FEF93F72B006FFD)), 0xBF779D8E89462882))
+    expect(same(Log10(FromBits(0x4787F467BCD8F5AE)), 0x40424CC9891028AD))
+    expect(same(Log10(FromBits(0x0000000001890C9B)), 0xC073BE5319FBBB5D))
+    expect(same(Log10(FromBits(0x40B0D22000000000)), 0x400D129C032D26F9))
+    expect(same(Log10(FromBits(0x3FE6A0902DE00C9A)), 0xBFC3443640BAAD74))
+    expect(same(Log10(FromBits(0x3FF6A0902DE00D26)), 0x3FC343F0608447E2))
+    expect(same(Log10(FromBits(0x3FEA8BBFD59A3416)), 0xBFB4C66A8D194C36))
+    expect(same(Log10(FromBits(0x3FEFFFFFFFFFFFD6)), 0xBCE23D88C5E1865D))
+    expect(same(Log10(FromBits(0x4F9E0555089D16A4)), 0x4052E1F8A7519315))
+    expect(same(Log10(FromBits(0x000000363E3C129B)), 0xC0737F05C77C4130))
+    expect(same(Log10(FromBits(0x405C764000000000)), 0x4000735A0BF9760D))
+    expect(same(Log10(FromBits(0x3FE69D82FEA6A550)), 0xBFC34BB5F1CCE578))
+    expect(same(Log10(FromBits(0x3FF6A0902DFC2887)), 0x3FC343F060C9553B))
+}
+
+test "Pow gives the closest number" {
+    expect(same(Pow(FromBits(0x243BCDA666091010),
+                FromBits(0x3FB60B65FBD3B592)), 0x3D8C8B8F25EB56E7))
+    expect(same(Pow(FromBits(0x3FEFFFF0EE300A32),
+                FromBits(0xC18B2C91AE303850)), 0x64DBA52A96CD9F57))
+    expect(same(Pow(FromBits(0x4174899BE0000000),
+                FromBits(0xC000000000000000)), 0x3CE36C065A956746))
+    expect(same(Pow(FromBits(0x4D7FF124207869A4),
+                FromBits(0xC0131E9893E14DCD)), 0x0000001B737F5C57))
+    expect(same(Pow(FromBits(0x402277A4117B6654),
+                FromBits(0x401D56A0290EF3D8)), 0x4166F6F93319D111))
+    expect(same(Pow(FromBits(0xC042800000000000),
+                FromBits(0x4000000000000000)), 0x4095640000000000))
+    expect(same(Pow(FromBits(0x08CC66FC246AB52E),
+                FromBits(0xBFC7F0364262D175)), 0x4A3F9BA939AF9BE3))
+    expect(same(Pow(FromBits(0x3FEFFFDC3020A8BD),
+                FromBits(0xC183A3DA966F8578)), 0x7F5A7F0C20938057))
+    expect(same(Pow(FromBits(0x3FF0000000000000),
+                FromBits(0x4000000000000000)), 0x3FF0000000000000))
+    expect(same(Pow(FromBits(0x51390278FE2ACF7C),
+                FromBits(0xC00EE976B6E16946)), 0x0000000000000021))
+    expect(same(Pow(FromBits(0x4010A304AC0D5FE2),
+                FromBits(0xBFF885D284AC1CF8)), 0x3FBCCEA77BCE1AF2))
+    expect(same(Pow(FromBits(0xC055400000000000),
+                FromBits(0x4051400000000000)), 0xDB930028A2A08B70))
+    expect(same(Pow(FromBits(0x0259618D45284FD8),
+                FromBits(0x3FF0C91A1312C6C8)), 0x00000138B0BEC5A9))
+    expect(same(Pow(FromBits(0x3FF00000000CCA1B),
+                FromBits(0x4271AA5FB37570FE)), 0x544EF444EBE52D21))
+}
+
+test "Sinh gives the closest number" {
+    expect(same(Sinh(FromBits(0x3FEF925160DAF8F4)), 0x3FF2796DC8DD60C0))
+    expect(same(Sinh(FromBits(0xBFC03419F5FE9D50)), 0xBFC03F306F53752E))
+    expect(same(Sinh(FromBits(0xC07C1EAB4E44592B)), 0xE87110091E2D80AA))
+    expect(same(Sinh(FromBits(0x4043A9B4746E7BD8)), 0x436AA226A7AFA1AE))
+    expect(same(Sinh(FromBits(0xBFE94CDE25859A74)), 0xBFEC050EB730E4F3))
+    expect(same(Sinh(FromBits(0xBFBD786F705E9517)), 0xBFBD891C2698F9C6))
+    expect(same(Sinh(FromBits(0x406765758462EA3C)), 0x50C0565363F37D95))
+    expect(same(Sinh(FromBits(0x4043FFFFCE479F3B)), 0x437A220312CDA6DC))
+    expect(same(Sinh(FromBits(0x3FE030031A316948)), 0x3FE0E306AD30B52B))
+    expect(same(Sinh(FromBits(0x3E3BA44A743F4DD6)), 0x3E3BA44A743F4DD6))
+    expect(same(Sinh(FromBits(0xC0761D89C82F5D12)), 0xDFC680DC783C6283))
+    expect(same(Sinh(FromBits(0x4043FFFFFFFE0B52)), 0x437A220D39133A61))
+    expect(same(Sinh(FromBits(0x3FE505854B95406E)), 0x3FE691061DE8FB0B))
+    expect(same(Sinh(FromBits(0x3F14095993000DB6)), 0x3F1409599353D822))
+}
+
+test "Cosh gives the closest number" {
+    expect(same(Cosh(FromBits(0xBFB4C35A2DDF9170)), 0x3FF00D7ABD6636AD))
+    expect(same(Cosh(FromBits(0x3F62625F80617243)), 0x3FF00002A3F68937))
+    expect(same(Cosh(FromBits(0x407ACCDBCFFB1388)), 0x6688CFAC9DB159EE))
+    expect(same(Cosh(FromBits(0x4044000000126573)), 0x437A220D3D3AF320))
+    expect(same(Cosh(FromBits(0x3FC2AA598002BFB0)), 0x3FF02BA08343C825))
+    expect(same(Cosh(FromBits(0x3FA5677681732878)), 0x3FF0039468AD8EC7))
+    expect(same(Cosh(FromBits(0xC085B838CD04A11D)), 0x7E8A3A8263EB60CC))
+    expect(same(Cosh(FromBits(0x40440000038973F2)), 0x437A220DF255E2F9))
+    expect(same(Cosh(FromBits(0x3FE1B530E9EEFF8C)), 0x3FF2834C53C59E7C))
+    expect(same(Cosh(FromBits(0x3E84C78D7E62222C)), 0x3FF0000000000036))
+    expect(same(Cosh(FromBits(0x4074894E889C31B8)), 0x5D807C5C4A33670E))
+    expect(same(Cosh(FromBits(0x4044000000000714)), 0x437A220D397AE4DD))
+    expect(same(Cosh(FromBits(0xBFEE641258463948)), 0x3FF7C64C9C1F12E8))
+    expect(same(Cosh(FromBits(0xBF4D6676DC6F9FC4)), 0x3FF000006C0BFE96))
+}
+
+test "Tanh gives the closest number" {
+    expect(same(Tanh(FromBits(0xBFD525FDE7EFE164)), 0xBFD4692D733270A9))
+    expect(same(Tanh(FromBits(0xBF10AF6400E2D1C3)), 0xBF10AF6400820C4D))
+    expect(same(Tanh(FromBits(0x40360000002FB810)), 0x3FF0000000000000))
+    expect(same(Tanh(FromBits(0xBFD37138DDE89484)), 0xBFD2DD8FD1FE0D1D))
+    expect(same(Tanh(FromBits(0x3F50B0323567F7F0)), 0x3F50B031D4947FAC))
+    expect(same(Tanh(FromBits(0x4035FED482D5F2D1)), 0x3FF0000000000000))
+    expect(same(Tanh(FromBits(0x3FDBF322979E8900)), 0x3FDA4C798263D204))
+    expect(same(Tanh(FromBits(0x3F7F5E569653C2BE)), 0x3F7F5E2E65DF355C))
+    expect(same(Tanh(FromBits(0x4035FFFBFE49BDE5)), 0x3FF0000000000000))
+    expect(same(Tanh(FromBits(0xBFEEAF67B7DE61A0)), 0xBFE7CD22EA6687D8))
+    expect(same(Tanh(FromBits(0x3F79B1BB572FDDF0)), 0x3F79B1A540DD9065))
+    expect(same(Tanh(FromBits(0x4036000000000001)), 0x3FF0000000000000))
+    expect(same(Tanh(FromBits(0x3FB15FE55473BCD0)), 0x3FB1591437DAFDB4))
+    expect(same(Tanh(FromBits(0xC04F47D3D558E3B1)), 0xBFF0000000000000))
+}
+
+test "Cbrt gives the closest number" {
+    expect(same(Cbrt(FromBits(0x963D5817E4B9D11C)), 0xB208ACE4FC94905C))
+    expect(same(Cbrt(FromBits(0x000018BDF48B4C87)), 0x2A7D5EDA826E0A63))
+    expect(same(Cbrt(FromBits(0x4089BBA900000000)), 0x4022BEFEE642B422))
+    expect(same(Cbrt(FromBits(0x401360A63288D814)), 0x3FFB12A1A2FE188B))
+    expect(same(Cbrt(FromBits(0x4262B66B2ACCE000)), 0x40C0DB8000000000))
+    expect(same(Cbrt(FromBits(0xABFAAFF2B7D0ED80)), 0xB947E83052B0DC58))
+    expect(same(Cbrt(FromBits(0x0000000000001457)), 0x29D155222A292932))
+    expect(same(Cbrt(FromBits(0x3FF8000000000000)), 0x3FF250BFE1B082F5))
+    expect(same(Cbrt(FromBits(0x40159ABCBE52DB1D)), 0x3FFC128F01665F5B))
+    expect(same(Cbrt(FromBits(0x431B68F36D920AFC)), 0x40FE63F000000000))
+    expect(same(Cbrt(FromBits(0xEF164190CCDB831A)), 0xCFA680C26CC4A0B4))
+    expect(same(Cbrt(FromBits(0x0000000000979501)), 0x2A0ADF024D69C400))
+    expect(same(Cbrt(FromBits(0x40F8262A00000000)), 0x40471FA91BBD3ED3))
+    expect(same(Cbrt(FromBits(0x3FFBC51AD2DBDA28)), 0x3FF33A6A5ECB024F))
+}
+
+test "Hypot gives the closest number" {
+    expect(same(Hypot(FromBits(0xC02342AE6FF6ABFC),
+                FromBits(0x3FE22760F8205094)), 0x40234B3AB7AD205A))
+    expect(same(Hypot(FromBits(0xFF4EB4790E024C08),
+                FromBits(0x7EC503BD432FD5BC)), 0x7F4EB4803EF69BAB))
+    expect(same(Hypot(FromBits(0x80A9ABAFF9540744),
+                FromBits(0x00568673EBCA50A8)), 0x00A9AE285733A628))
+    expect(same(Hypot(FromBits(0x000007DAE304A26B),
+                FromBits(0x0000000000000093)), 0x000007DAE304A26B))
+    expect(same(Hypot(FromBits(0x409BB89000000000),
+                FromBits(0x40D0C8E000000000)), 0x40D0DFB4AF52BE9C))
+    expect(same(Hypot(FromBits(0x40F3F37C14D29653),
+                FromBits(0xBEE43DEB349B4AFB)), 0x40F3F37C14D29653))
+    expect(same(Hypot(FromBits(0x43241A628E08B5F2),
+                FromBits(0x432ACDD8BD60F298)), 0x4330C0A7765C979F))
+    expect(same(Hypot(FromBits(0xBFCF6EFA76B0F558),
+                FromBits(0x4013A7D280F4CC88)), 0x4013AE1A1BF43860))
+    expect(same(Hypot(FromBits(0x7F07FF2131C269F4),
+                FromBits(0x7DFC78CDCB03D2E4)), 0x7F07FF2131C6A2F9))
+    expect(same(Hypot(FromBits(0x8037427F559F5794),
+                FromBits(0x8058FBFE0FE9F5FA)), 0x0059A6F10AEF2205))
+    expect(same(Hypot(FromBits(0x3F40000000000000),
+                FromBits(0x40AFF13000000000)), 0x40AFF13000000040))
+    expect(same(Hypot(FromBits(0xC0F33D92CB495504),
+                FromBits(0x3F77F2240D455F7D)), 0x40F33D92CB495513))
+    expect(same(Hypot(FromBits(0x43217A0F4CBCDCA6),
+                FromBits(0x43274D69BBA67B88)), 0x432D20C42A901A6A))
+    expect(same(Hypot(FromBits(0x3FD0B6F56736DAE9),
+                FromBits(0x3FFFC3B41747D7C1)), 0x400004E1E2203637))
+}
+
+test "Sqrt gives the closest number" {
+    expect(same(Sqrt(FromBits(0x3FFD50CC9D607357)), 0x3FF5A855ED5F4D06))
+    expect(same(Sqrt(FromBits(0x3FEFFFF0799D0A47)), 0x3FEFFFF83CCD941D))
+    expect(same(Sqrt(FromBits(0x4DF49DC023AB2D0A)), 0x46F2297AEF15EAFA))
+    expect(same(Sqrt(FromBits(0x0000000000000003)), 0x1E6BB67AE8584CAA))
+    expect(same(Sqrt(FromBits(0x40F0B3BB00000000)), 0x407058E685A454E5))
+    expect(same(Sqrt(FromBits(0x3FE6A0902DE00D1B)), 0x3FEAE897249F7802))
+    expect(same(Sqrt(FromBits(0x3FF6A0902D78F28C)), 0x3FF306F80F540A39))
+    expect(same(Sqrt(FromBits(0x3FFA57C16B6896A9)), 0x3FF487B42DFB0C74))
+    expect(same(Sqrt(FromBits(0x3FF00000001230E6)), 0x3FF0000000091873))
+    expect(same(Sqrt(FromBits(0x042B0FE97BD77DEB)), 0x220D6D7D2A9C7AE9))
+    expect(same(Sqrt(FromBits(0x00049BB25465466C)), 0x1FF12C610C030380))
+    expect(same(Sqrt(FromBits(0x3FF9B80000000000)), 0x3FF4491416A34887))
+    expect(same(Sqrt(FromBits(0x3FE69BDE815A3BF7)), 0x3FEAE5CC79A8DECB))
+    expect(same(Sqrt(FromBits(0x3FF6A0902DDFCCD3)), 0x3FF306F80F7F48CC))
+}
+
+test "SoftSqrt gives the closest number" {
+    expect(same(SoftSqrt(FromBits(0x3FFC2E15C93CF4AC)), 0x3FF53BE3A9BD9B03))
+    expect(same(SoftSqrt(FromBits(0x3FEFFFFFFCE300A7)), 0x3FEFFFFFFE718053))
+    expect(same(SoftSqrt(FromBits(0x26EF54132D364760)), 0x336FA994E61239EE))
+    expect(same(SoftSqrt(FromBits(0x000000000003A322)), 0x1EEE83B43BEDF7FE))
+    expect(same(SoftSqrt(FromBits(0x4036012000000000)), 0x4012C377257C0859))
+    expect(same(SoftSqrt(FromBits(0x3FE68A7D88A5F9D1)), 0x3FEADB7406B49E26))
+    expect(same(SoftSqrt(FromBits(0x3FF6A32F8238C7CF)), 0x3FF308124A0AE06C))
+    expect(same(SoftSqrt(FromBits(0x3FE7A6F85F2BE12C)), 0x3FEB82E423158D05))
+    expect(same(SoftSqrt(FromBits(0x3FEFFFFFFFF236F4)), 0x3FEFFFFFFFF91B7A))
+    expect(same(SoftSqrt(FromBits(0x2DF5265DF8C96E0A)), 0x36F26545C30BE8F0))
+    expect(same(SoftSqrt(FromBits(0x0000000000A538FD)), 0x1F19B531B19FA7BB))
+    expect(same(SoftSqrt(FromBits(0x3FB8000000000000)), 0x3FD3988E1409212E))
+    expect(same(SoftSqrt(FromBits(0x3FE6A0902DE00CA3)), 0x3FEAE897249F77BB))
+    expect(same(SoftSqrt(FromBits(0x3FF64C7426086CE0)), 0x3FF2E379CF250BA2))
+}
+
+test "special values" {
+    const none u64 = 0x7FF8000000000000
+    const endless = FromBits(0x7FF0000000000000)
+    const less = FromBits(0x8000000000000000)
+    expect(Bits(Sin(endless)) == none)
+    expect(Bits(Log(-1.0)) == none)
+    expect(Bits(Sqrt(-1.0)) == none)
+    expect(Bits(SoftSqrt(-1.0)) == none)
+    expect(Bits(Pow(-2.0, 0.5)) == none)
+    expect(Bits(Sin(less)) == Bits(less))
+    expect(Bits(Atan2(less, 1.0)) == Bits(less))
+    expect(Exp(-endless) == 0.0)
+    expect(Log(0.0) == -endless)
+    expect(Pow(none_(), 0.0) == 1.0)
+    expect(Pow(-2.0, 3.0) == -8.0)
+    expect(Hypot(3.0, 4.0) == 5.0)
+    expect(Hypot(endless, none_()) == endless)
+}
+
+fn none_() f64 {
+    FromBits(0x7FF8000000000000)
+}

@@ -1,0 +1,30 @@
+package science.accuracy
+
+import science.math
+
+// One function by its number, for compare.py and special.py.
+extern c fn One(which i32, x f64, y f64) f64 as science_one {
+    match which {
+        0: math.Sin(x)
+        1: math.Cos(x)
+        2: math.Tan(x)
+        3: math.Asin(x)
+        4: math.Acos(x)
+        5: math.Atan(x)
+        6: math.Atan2(x, y)
+        7: math.Exp(x)
+        8: math.ExpM1(x)
+        9: math.Log(x)
+        10: math.Log1P(x)
+        11: math.Log2(x)
+        12: math.Log10(x)
+        13: math.Pow(x, y)
+        14: math.Sinh(x)
+        15: math.Cosh(x)
+        16: math.Tanh(x)
+        17: math.Cbrt(x)
+        18: math.Hypot(x, y)
+        19: math.Sqrt(x)
+        _: math.SoftSqrt(x)
+    }
+}

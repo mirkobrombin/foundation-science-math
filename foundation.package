@@ -1,0 +1,10 @@
+format foundation.package/v1
+name science.math
+version 0.1.0
+language 2
+fcs strict
+source src
+native_library c
+native_name science_math
+native_link m target linux
+test_source tests

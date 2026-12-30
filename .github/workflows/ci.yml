@@ -1,0 +1,154 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FOUNDATION_VERSION: 1.7.7
+
+jobs:
+  native:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux x86-64
+            os: ubuntu-24.04
+            backends: llvm forge c
+          - name: Linux ARM64
+            os: ubuntu-24.04-arm
+            backends: llvm forge c
+          - name: macOS ARM64
+            os: macos-15
+            backends: llvm c
+          - name: Windows x86-64
+            os: windows-2025
+            backends: llvm c
+          - name: Windows ARM64
+            os: windows-11-arm
+            backends: llvm c
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Install Foundation SDK
+        if: matrix.os != 'windows-11-arm'
+        uses: mirkobrombin/setup-foundation@b5c53478b1353a7138d07eb72bd785d2f309b5d3
+        with:
+          foundation-version: ${{ env.FOUNDATION_VERSION }}
+
+      - name: Install Foundation SDK on Windows ARM64
+        if: matrix.os == 'windows-11-arm'
+        shell: pwsh
+        run: ./.github/windows-arm64.ps1 $env:FOUNDATION_VERSION
+
+      - name: Verify source
+        if: matrix.os == 'ubuntu-24.04'
+        run: |
+          for package in . digest pendulum accuracy; do
+            (cd "$package" && foundationc imports --check . &&
+              foundationc format --check . && foundationc lint .)
+          done
+
+      - name: Test
+        run: |
+          foundationc package resolve .
+          foundationc test .
+
+      - name: Compare the results
+        env:
+          BACKENDS: ${{ matrix.backends }}
+        run: |
+          set -o pipefail
+          for program in digest pendulum; do
+            cd "$program"
+            foundationc package resolve .
+            mkdir -p dist
+            for backend in $BACKENDS; do
+              foundationc build . --backend "$backend" -o "dist/$backend.exe"
+              "./dist/$backend.exe" | tr -d '\r' > "dist/$backend.txt"
+              grep -v system "dist/$backend.txt" | diff - expected.txt
+              echo "$program on $RUNNER_OS $RUNNER_ARCH with $backend: same results"
+              grep 'system 32000' "dist/$backend.txt" || true
+            done
+            cd ..
+          done
+
+  module:
+    name: WebAssembly
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Install Foundation SDK
+        uses: mirkobrombin/setup-foundation@b5c53478b1353a7138d07eb72bd785d2f309b5d3
+        with:
+          foundation-version: ${{ env.FOUNDATION_VERSION }}
+
+      - name: Install the linker
+        run: sudo apt-get update -qq && sudo apt-get install -qq -y lld
+
+      - name: Build
+        run: web/build.sh
+
+      - name: Keep the modules
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: modules
+          path: web/dist
+
+  web:
+    name: ${{ matrix.engine }} on ${{ matrix.os }}
+    needs: module
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+        engine: [node, chromium, firefox, webkit]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Take the modules
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: modules
+          path: web/dist
+
+      - name: Install the browser
+        if: matrix.engine != 'node'
+        run: npm ci && npx playwright install --with-deps ${{ matrix.engine }}
+
+      - name: Compare the results
+        run: node run.mjs ${{ matrix.engine }}

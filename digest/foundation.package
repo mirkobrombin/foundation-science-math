@@ -1,0 +1,9 @@
+format foundation.package/v1
+name science.digest
+version 0.1.0
+language 2
+fcs strict
+source src
+native_library c
+native_name science_digest
+dependency science.math 0.1.0 path ..

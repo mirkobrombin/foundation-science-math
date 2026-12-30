@@ -1,0 +1,6 @@
+format foundation.lock/v1
+root science.pendulum 0.1.0
+target linux
+native c science_pendulum - sha256:8de1087b15d51e57ee5f03d3b03bdcd61334806e478def74d9fc1472faa00d5f
+package science.math 0.1.0 sha256:ed98cb3a488fa247b2c93327956b4b2ea78b366a7915a5987963c16ced761ce0 path ..
+edge science.pendulum science.math

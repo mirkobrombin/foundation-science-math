@@ -1,0 +1,5 @@
+/.foundation/
+**/.foundation/
+**/dist/
+/build/
+__pycache__/
