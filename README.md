@@ -5,6 +5,8 @@ Sine, exponential, logarithm and the other functions of a scientific program, wi
 A C library gives slightly different values on Linux, on Windows and in a browser. In a long simulation the difference grows until the results have nothing in common. These functions use only additions, subtractions, multiplications, divisions and square roots, which IEEE 754 fixes to the last bit.
 
 ```foundation
+package orbit
+
 import science.math
 
 fn main() i32 {
@@ -21,7 +23,7 @@ dependency science.math ^0.1.0 registry foundation
 
 The package has `Sin`, `Cos`, `Tan`, `Asin`, `Acos`, `Atan`, `Atan2`, `Exp`, `ExpM1`, `Log`, `Log1P`, `Log2`, `Log10`, `Pow`, `Sinh`, `Cosh`, `Tanh`, `Cbrt`, `Hypot` and `Sqrt` for `f64`, and `SinCos` for the sine and the cosine of the same angle. `Bits` and `FromBits` read and write the 64 bits of a number.
 
-It works in native programs and on the freestanding target, for example in WebAssembly. JavaScript output does not work, because it cannot read the bits of a number.
+It needs Foundation 1.7.6 or newer. It works in native programs and on the freestanding target, for example in WebAssembly. JavaScript output does not work, because it cannot read the bits of a number.
 
 ## Accuracy
 
@@ -60,7 +62,7 @@ node run.mjs firefox
 
 ## Speed
 
-With the LLVM backend most functions take two to five times as long as those of glibc 2.43. `Asin` and `Acos` take about nine times as long. `Sqrt` uses the square root of the processor. On the freestanding target it is calculated and takes about ten times as long.
+With the LLVM backend most functions take two to five times as long as those of glibc 2.43. `Asin` and `Acos` take about ten times as long. `Sqrt` uses the square root of the processor. On the freestanding target it is calculated and takes about twelve times as long.
 
 ## Your own code
 
