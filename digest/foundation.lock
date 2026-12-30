@@ -2,5 +2,5 @@ format foundation.lock/v1
 root science.digest 0.1.0
 target linux
 native c science_digest - sha256:5d4265f080a1ed13631cac7060c0ef62004383124c4eb0b6700b9f859bb35699
-package science.math 0.1.0 sha256:ed98cb3a488fa247b2c93327956b4b2ea78b366a7915a5987963c16ced761ce0 path ..
+package science.math 0.1.0 sha256:737860f4460832f84845284dd0348bbea1cf3717692b79797bdc90a32a3469eb path ..
 edge science.digest science.math

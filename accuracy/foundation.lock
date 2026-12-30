@@ -2,5 +2,5 @@ format foundation.lock/v1
 root science.accuracy 0.1.0
 target linux
 native c science_accuracy - sha256:f701528d366b8106006b7b69b4e7b9cce1252a70b8be7f1de12e14d2bbb25faa
-package science.math 0.1.0 sha256:ed98cb3a488fa247b2c93327956b4b2ea78b366a7915a5987963c16ced761ce0 path ..
+package science.math 0.1.0 sha256:737860f4460832f84845284dd0348bbea1cf3717692b79797bdc90a32a3469eb path ..
 edge science.accuracy science.math

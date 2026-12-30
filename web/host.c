@@ -12,3 +12,10 @@ __int128 __multi3(__int128 a, __int128 b) {
     high += x * (unsigned long long)((unsigned __int128)b >> 64) + (unsigned long long)((unsigned __int128)a >> 64) * y;
     return (__int128)(((unsigned __int128)high << 64) | low);
 }
+/* Clang can write a call to this for the copy of a struct. */
+void *memcpy(void *target, const void *source, size_t size) {
+    unsigned char *to = target;
+    const unsigned char *from = source;
+    for (size_t i = 0; i < size; i++) to[i] = from[i];
+    return target;
+}

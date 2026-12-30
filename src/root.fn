@@ -7,11 +7,14 @@ extern c fn rootNative(value f64) f64 as sqrt
 /// can compute it.
 @target(hosted)
 fn Sqrt(value f64) f64 {
-    // The sign of the NaN that the processor would make is not the same on
-    // every one.
-    if value != value || value < 0.0 return nothing()
+    var root i64 = 0
     // SAFETY: sqrt only reads its argument.
-    unsafe { return rootNative(value) }
+    unsafe { root = bits(rootNative(value)) }
+    // The sign of the NaN that a processor makes is not the same on every one.
+    // The check reads whole numbers, because a C compiler can leave out one of
+    // the argument: to it any NaN is as good as another.
+    if (root & 0x7FFFFFFFFFFFFFFF) > 0x7FF0000000000000 return nothing()
+    number(root)
 }
 
 /// Returns the square root. Without a C library it is computed here, with the

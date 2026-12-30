@@ -49,10 +49,14 @@ jobs:
           persist-credentials: false
 
       - name: Install Foundation SDK
-        if: matrix.os != 'windows-11-arm'
+        if: "!endsWith(matrix.os, '-arm')"
         uses: mirkobrombin/setup-foundation@b5c53478b1353a7138d07eb72bd785d2f309b5d3
         with:
           foundation-version: ${{ env.FOUNDATION_VERSION }}
+
+      - name: Install Foundation SDK on Linux ARM64
+        if: matrix.os == 'ubuntu-24.04-arm'
+        run: ./.github/linux-arm64.sh "$FOUNDATION_VERSION"
 
       - name: Install Foundation SDK on Windows ARM64
         if: matrix.os == 'windows-11-arm'
